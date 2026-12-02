@@ -162,3 +162,27 @@ input,select{border-radius:13px;padding:14px 15px;background:rgba(1,22,17,.55)}.
 .out{background:rgba(0,0,0,.2);border-radius:15px;padding:18px;font-size:1rem}.err{padding:12px 14px;border-radius:12px;background:rgba(239,68,68,.12)}
 @media(max-width:760px){.topbar{padding:16px 18px}.hero{min-height:auto;padding:38px 0 115px;gap:24px}.hero-orbit{margin:24px 0 16px}.hero-meta{gap:8px}.hero-meta span{font-size:.75rem;padding:9px 10px}.arrow{width:70px;height:70px;right:20px;top:auto;bottom:22px;transform:none}.arrow span{font-size:5.3rem}.arrow:hover{transform:translateX(5px) scale(1.04)}.auth-main{padding:18px 20px 100px;align-items:flex-start}.auth{margin:22px auto}.back{width:58px;height:58px;left:16px;top:auto;bottom:20px;transform:none}.back span{font-size:4.4rem}.back:hover{transform:translateX(-4px)}.auth-card{padding:25px}.content-card{padding:22px}.dashboard-heading h1{font-size:2rem}.landing-foot{font-size:.52rem}}
 @media(max-width:420px){.hero-lead{font-size:1.55rem!important}.hero-orbit span{min-width:45px;height:48px;padding:0 10px}.hero-description{font-size:.94rem!important}.landing-foot{flex-direction:column}.auth-card h2{font-size:1.7rem}}
+
+/* ---- Back arrow now matches the forward arrow (same circle, same arrow size) ---- */
+.back{width:104px;height:104px}
+.back span{font-size:7rem;margin:-9px 4px 0 0}
+.back:hover{transform:translate(-7px,-50%) scale(1.06)}
+@media(max-width:760px){
+  .back{width:70px;height:70px;left:20px;bottom:22px}
+  .back span{font-size:5.3rem}
+  .back:hover{transform:translateX(-5px) scale(1.04)}
+}
+
+/* ---- Slide transition between the landing page and the log in / sign up page ---- */
+@keyframes slideInFromRight{from{left:40vw;opacity:0}to{left:0;opacity:1}}
+@keyframes slideInFromLeft{from{left:-40vw;opacity:0}to{left:0;opacity:1}}
+@keyframes slideOutToLeft{from{left:0;opacity:1}to{left:-40vw;opacity:0}}
+@keyframes slideOutToRight{from{left:0;opacity:1}to{left:40vw;opacity:0}}
+@keyframes arrowFadeIn{from{opacity:0}to{opacity:1}}
+html[data-slide="forward"] main{position:relative;animation:slideInFromRight .4s cubic-bezier(.22,.8,.3,1) backwards}
+html[data-slide="back"] main{position:relative;animation:slideInFromLeft .4s cubic-bezier(.22,.8,.3,1) backwards}
+html.leaving-forward main{position:relative;animation:slideOutToLeft .3s ease-in forwards}
+html.leaving-back main{position:relative;animation:slideOutToRight .3s ease-in forwards}
+html[data-slide] .arrow,html[data-slide] .back{animation:arrowFadeIn .5s ease .15s backwards}
+html.leaving-forward .arrow,html.leaving-forward .back,html.leaving-back .arrow,html.leaving-back .back{opacity:0;transition:opacity .25s ease}
+@media(prefers-reduced-motion:reduce){html main,html .arrow,html .back{animation:none!important}}
